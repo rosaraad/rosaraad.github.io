@@ -440,13 +440,13 @@ async function loadProjects() {
     }
 
 
-    // Exclude forks, archived repositories, and personal-website
+    // Exclude forks, archived repositories, and rosaraad.github.io
     const repos = data
 
       .filter(repo =>
         !repo.fork &&
         !repo.archived &&
-        repo.name !== "personal-website"
+        repo.name !== "rosaraad.github.io"
       )
 
       .sort((a, b) => {
@@ -489,8 +489,8 @@ async function loadProjects() {
       <div class="loading">
 
         <p>${escapeHTML(
-          error.message || "Could not load projects."
-        )}</p>
+      error.message || "Could not load projects."
+    )}</p>
 
         <a
           href="https://github.com/${CONFIG.githubUser}?tab=repositories"
