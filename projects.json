@@ -24,19 +24,19 @@
       "name": "erick cafe",
       "description": "A responsive front-end coffee shop website built with HTML, Tailwind CSS, DaisyUI, and Swiper.js. This project focuses on translating a Figma design into a clean, responsive user interface.",
       "stars": 2,
-      "pushedAt": "2026-11-11T09:22:44Z",
+      "pushedAt": "2026-12-23T19:26:35Z",
       "github": "https://github.com/rosaraad/erick-cafe",
       "website": "https://rosaraad.github.io/erick-cafe/",
       "image": "https://raw.githubusercontent.com/rosaraad/erick-cafe/main/assets/demo.gif"
     },
     {
-      "name": "golestan",
-      "description": "A front-end clone of the Golestan website built with HTML and Tailwind CSS. Created as my first Tailwind CSS project to practice utility-first styling and UI development.",
+      "name": "autorent",
+      "description": "A front-end clone of a car rental website built with HTML, Tailwind CSS, and DaisyUI. Created to practice translating Figma designs into clean user interfaces.",
       "stars": 1,
-      "pushedAt": "2026-12-09T08:26:34Z",
-      "github": "https://github.com/rosaraad/golestan",
-      "website": "https://rosaraad.github.io/golestan/",
-      "image": null
+      "pushedAt": "2026-12-23T19:29:32Z",
+      "github": "https://github.com/rosaraad/autorent",
+      "website": "https://rosaraad.github.io/autorent/",
+      "image": "https://raw.githubusercontent.com/rosaraad/autorent/main/assets/demo.gif"
     }
   ],
   "game": [
@@ -50,5 +50,5 @@
       "image": "https://raw.githubusercontent.com/rosaraad/chrome-dino-game/main/Assets/Demo/demo.gif"
     }
   ],
-  "updatedAt": "2026-12-23T17:52:54.109Z"
+  "updatedAt": "2026-12-23T22:45:29.643Z"
 }
