@@ -26,10 +26,6 @@ html {
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   margin: 0;
   background: var(--black);
@@ -56,7 +52,14 @@ body {
   position: sticky;
   top: 0;
   overflow: hidden;
-  background: #050505 url("assets/bauhaus-background.svg") center center / 780px auto repeat;
+  isolation: isolate;
+
+  background-color: #050505;
+  background-image: url("assets/bauhaus-background.svg");
+  background-position: center center;
+  background-size: 780px auto;
+  background-repeat: repeat;
+
   color: #fff;
 }
 
@@ -64,12 +67,14 @@ body {
   position: absolute;
   inset: 0;
   z-index: 0;
+
   background: linear-gradient(
     180deg,
     rgba(0, 0, 0, .18),
     rgba(0, 0, 0, .28) 52%,
     rgba(0, 0, 0, .72)
   );
+
   pointer-events: none;
 }
 
@@ -77,9 +82,11 @@ body {
   height: 100%;
   position: relative;
   z-index: 2;
+
   display: flex;
   flex-direction: column;
   justify-content: center;
+
   padding: 34px clamp(25px, 4vw, 62px);
 }
 
@@ -95,7 +102,6 @@ body {
   margin: 0;
   font-weight: 700;
 }
-
 
 .identity-main .role {
   font-size: clamp(16px, 1.5vw, 20px);
@@ -403,10 +409,55 @@ body {
   margin: -10px 0 20px;
 }
 
+
+/* =====================================
+   11 / PROJECT CATEGORIES
+===================================== */
+
+.project-category {
+  margin-top: 38px;
+}
+
+.project-category + .project-category {
+  margin-top: 42px;
+}
+
+.project-category-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 17px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.project-category-heading span {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--accent2);
+}
+
+.project-category-heading h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -.4px;
+  color: var(--white);
+}
+
+
+/* =====================================
+   12 / PROJECT GRID & CARDS
+===================================== */
+
 .project-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 13px;
+}
+
+.project-category .project-grid {
+  margin-top: 0;
 }
 
 .project-card {
@@ -425,7 +476,7 @@ body {
 
 
 /* =====================================
-   11 / PROJECT IMAGES
+   13 / PROJECT IMAGES
 ===================================== */
 
 .project-image {
@@ -442,6 +493,10 @@ body {
   display: block;
   filter: saturate(.75);
   transition: filter .35s;
+}
+
+.project-card:hover .project-image img {
+  filter: saturate(1);
 }
 
 .project-image--contain {
@@ -472,7 +527,7 @@ body {
 
 
 /* =====================================
-   12 / PROJECT INFORMATION
+   14 / PROJECT INFORMATION
 ===================================== */
 
 .project-info {
@@ -500,10 +555,16 @@ body {
   min-height: 71.4px;
 }
 
+
+/* =====================================
+   15 / PROJECT LINKS
+===================================== */
+
 .project-meta {
   display: flex;
   justify-content: flex-end;
   align-items: center;
+  gap: 16px;
   margin-top: auto;
   padding-top: 14px;
   font-family: var(--mono);
@@ -511,17 +572,26 @@ body {
 }
 
 .project-meta a {
-  color: var(--accent2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
   white-space: nowrap;
+  transition: color .2s ease, transform .2s ease;
+}
+
+.project-meta a svg {
+  display: block;
 }
 
 .project-meta a:hover {
-  color: #fff;
+  color: var(--accent2);
+  transform: translateY(-2px);
 }
 
 
 /* =====================================
-   13 / LOADING & API NOTE
+   16 / LOADING & API NOTE
 ===================================== */
 
 .loading {
@@ -531,13 +601,17 @@ body {
   padding: 25px 0;
 }
 
+.project-category .loading {
+  padding: 18px 0;
+}
+
 .api-note {
   margin: 15px 0 0;
 }
 
 
 /* =====================================
-   14 / HONORS
+   17 / HONORS
 ===================================== */
 
 .honor-list {
@@ -558,7 +632,7 @@ body {
 
 
 /* =====================================
-   15 / FOOTER & EMAIL
+   18 / FOOTER & EMAIL
 ===================================== */
 
 .content-footer {
@@ -595,7 +669,7 @@ body {
 
 
 /* =====================================
-   16 / TABLET RESPONSIVE
+   19 / TABLET RESPONSIVE
 ===================================== */
 
 @media (max-width: 850px) {
@@ -629,7 +703,7 @@ body {
 
 
 /* =====================================
-   17 / MOBILE RESPONSIVE
+   20 / MOBILE RESPONSIVE
 ===================================== */
 
 @media (max-width: 620px) {
@@ -646,7 +720,12 @@ body {
     height: auto;
     min-height: 520px;
     flex: none;
-    background: #050505 url("assets/bauhaus-background.svg") center center / 680px auto repeat;
+
+    background-color: #050505;
+    background-image: url("assets/bauhaus-background.svg");
+    background-position: center center;
+    background-size: 680px auto;
+    background-repeat: repeat;
   }
 
   .identity-content {
@@ -695,8 +774,33 @@ body {
     font-size: 14px;
   }
 
+  .project-heading {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .project-heading > a {
+    font-size: 12px;
+  }
+
   .project-grid {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .project-category {
+    margin-top: 32px;
+  }
+
+  .project-category + .project-category {
+    margin-top: 36px;
+  }
+
+  .project-category-heading {
+    margin-bottom: 14px;
+  }
+
+  .project-category-heading h3 {
+    font-size: 17px;
   }
 
   .project-image,
@@ -740,7 +844,7 @@ body {
 
 
 /* =====================================
-   18 / SMALL MOBILE
+   21 / SMALL MOBILE
 ===================================== */
 
 @media (max-width: 390px) {
@@ -758,11 +862,15 @@ body {
     padding-inline: 19px;
   }
 
+  .project-category-heading h3 {
+    font-size: 16px;
+  }
+
 }
 
 
 /* =====================================
-   19 / REDUCED MOTION
+   22 / REDUCED MOTION
 ===================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -775,4 +883,3 @@ body {
   }
 
 }
-
