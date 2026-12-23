@@ -1,88 +1,86 @@
-
 /* =====================================
-   CONFIGURATION
+   01 / CONFIGURATION
 ===================================== */
 
 const CONFIG = {
   githubUser: "rosaraad",
-  email: "rosa2adibrad@gmail.com",
-  linkedinUrl: "",
-  scholarUrl: "",
-  personalUrl: ""
+  email: "rosa.a.raad@gmail.com",
+  linkedinUrl: "https://www.linkedin.com/in/rosa-raad/",
+  scholarUrl: "https://scholar.google.com/citations?user=djSoOZ0AAAAJ&hl=en",
+  personalUrl: "https://rosaraad.github.io/"
 };
 
 
 /* =====================================
-   ELEMENTS
+   02 / PROJECT CATEGORIES
 ===================================== */
 
-const projectGrid = document.getElementById("projectGrid");
+const PROJECT_CATEGORIES = [
+  {
+    name: "AI Development",
+    key: "ai",
+    grid: "aiProjectGrid"
+  },
+  {
+    name: "Web Development",
+    key: "web",
+    grid: "webProjectGrid"
+  },
+  {
+    name: "Game Development",
+    key: "game",
+    grid: "gameProjectGrid"
+  }
+];
+
+
+/* =====================================
+   03 / ELEMENTS
+===================================== */
+
+const identityPanel = document.querySelector(".identity-panel");
+const tileAnimation = document.querySelector(".tile-animation");
+const yearElement = document.getElementById("year");
 const apiNote = document.getElementById("apiNote");
 
-const tileLayer = document.querySelector(".tile-animation");
-const identityPanel = document.querySelector(".identity-panel");
 
-const yearElement = document.getElementById("year");
+/* =====================================
+   04 / UPDATE YEAR
+===================================== */
 
 if (yearElement) {
   yearElement.textContent = new Date().getFullYear();
 }
 
-if (CONFIG.linkedinUrl) {
-  document.getElementById("linkedinLink").href = CONFIG.linkedinUrl;
-}
-
-if (CONFIG.scholarUrl) {
-  document.getElementById("scholarLink").href = CONFIG.scholarUrl;
-}
-
-if (CONFIG.personalUrl) {
-  document.getElementById("personalLink").href = CONFIG.personalUrl;
-}
-
 
 /* =====================================
-   GRID MEASUREMENTS
+   05 / MOVING BACKGROUND TILES
 ===================================== */
 
-// SVG viewBox: 600 × 480
-// Each original grid cell: 60 × 60
+// SVG dimensions: 600 x 480
+// Each background tile: 60 x 60
 
 function getGridInfo() {
 
-  const panelWidth = identityPanel.clientWidth;
-  const panelHeight = identityPanel.clientHeight;
-
+  const panel = identityPanel.getBoundingClientRect();
   const style = getComputedStyle(identityPanel);
 
   const backgroundWidth = parseFloat(style.backgroundSize);
-  const scale = backgroundWidth / 600;
-  const tileSize = 60 * scale;
-
   const backgroundHeight = backgroundWidth * 480 / 600;
 
-  const originX = (panelWidth - backgroundWidth) / 2;
-  const originY = (panelHeight - backgroundHeight) / 2;
+  const size = backgroundWidth * 60 / 600;
 
-  const firstColumn = Math.ceil(-originX / tileSize);
-  const lastColumn = Math.floor(
-    (panelWidth - tileSize - originX) / tileSize
-  );
-
-  const firstRow = Math.ceil(-originY / tileSize);
-  const lastRow = Math.floor(
-    (panelHeight - tileSize - originY) / tileSize
-  );
+  const originX = (panel.width - backgroundWidth) / 2;
+  const originY = (panel.height - backgroundHeight) / 2;
 
   return {
-    tileSize,
+    width: panel.width,
+    height: panel.height,
+    size,
     originX,
-    originY,
-    firstColumn,
-    lastColumn,
-    firstRow,
-    lastRow
+    originY
   };
+
 }
 
 
@@ -91,252 +89,213 @@ function randomNumber(min, max) {
 }
 
 
-/* =====================================
-   CREATE MOVING SQUARES
-===================================== */
-
 function createMovingTile() {
 
-  if (!tileLayer || !identityPanel) return;
+  if (!identityPanel || !tileAnimation) return;
 
-  if (tileLayer.children.length >= 8) return;
+  if (tileAnimation.children.length >= 8) return;
 
   const grid = getGridInfo();
-
-  const {
-    tileSize,
-    originX,
-    originY,
-    firstColumn,
-    lastColumn,
-    firstRow,
-    lastRow
-  } = grid;
-
-  if (lastColumn < firstColumn || lastRow < firstRow) return;
-
-  const directions = ["down", "right", "up", "left"];
-
-  const direction = directions[
-    randomNumber(0, directions.length - 1)
-  ];
+  const size = grid.size;
 
   const tile = document.createElement("div");
 
   tile.className = "moving-tile";
+  tile.style.width = `${size}px`;
+  tile.style.height = `${size}px`;
 
-  tile.style.width = `${tileSize}px`;
-  tile.style.height = `${tileSize}px`;
+  tileAnimation.appendChild(tile);
 
-  let startColumn;
-  let startRow;
-  let endColumn;
-  let endRow;
+  const directions = ["top", "bottom", "left", "right"];
+  const direction = directions[randomNumber(0, 3)];
 
-  const randomColumn = randomNumber(firstColumn, lastColumn);
-  const randomRow = randomNumber(firstRow, lastRow);
+  let startX;
+  let startY;
+  let endX;
+  let endY;
 
+  if (direction === "top" || direction === "bottom") {
 
-  // Top to bottom
-  if (direction === "down") {
-    startColumn = randomColumn;
-    startRow = firstRow - 1;
+    const minColumn = Math.floor(-grid.originX / size);
+    const maxColumn = Math.ceil((grid.width - grid.originX) / size);
 
-    endColumn = randomColumn;
-    endRow = lastRow + 1;
+    startX = grid.originX + randomNumber(minColumn, maxColumn) * size;
+    endX = startX;
+
+    if (direction === "top") {
+      startY = -size;
+      endY = grid.height + size;
+    } else {
+      startY = grid.height + size;
+      endY = -size;
+    }
+
+  } else {
+
+    const minRow = Math.floor(-grid.originY / size);
+    const maxRow = Math.ceil((grid.height - grid.originY) / size);
+
+    startY = grid.originY + randomNumber(minRow, maxRow) * size;
+    endY = startY;
+
+    if (direction === "left") {
+      startX = -size;
+      endX = grid.width + size;
+    } else {
+      startX = grid.width + size;
+      endX = -size;
+    }
+
   }
 
+  const animation = tile.animate(
+    [
+      {
+        transform: `translate(${startX}px, ${startY}px)`
+      },
+      {
+        transform: `translate(${endX}px, ${endY}px)`
+      }
+    ],
+    {
+      duration: randomNumber(4000, 7000),
+      easing: "linear"
+    }
+  );
 
-  // Left to right
-  if (direction === "right") {
-    startColumn = firstColumn - 1;
-    startRow = randomRow;
-
-    endColumn = lastColumn + 1;
-    endRow = randomRow;
-  }
-
-
-  // Bottom to top
-  if (direction === "up") {
-    startColumn = randomColumn;
-    startRow = lastRow + 1;
-
-    endColumn = randomColumn;
-    endRow = firstRow - 1;
-  }
-
-
-  // Right to left
-  if (direction === "left") {
-    startColumn = lastColumn + 1;
-    startRow = randomRow;
-
-    endColumn = firstColumn - 1;
-    endRow = randomRow;
-  }
-
-
-  const startX = originX + startColumn * tileSize;
-  const startY = originY + startRow * tileSize;
-
-  const endX = originX + endColumn * tileSize;
-  const endY = originY + endRow * tileSize;
-
-  const moveX = endX - startX;
-  const moveY = endY - startY;
-
-  tile.style.left = `${startX}px`;
-  tile.style.top = `${startY}px`;
-
-  tileLayer.appendChild(tile);
-
-  const duration = randomNumber(4000, 7000);
-
-  requestAnimationFrame(() => {
-
-    requestAnimationFrame(() => {
-
-      tile.style.transition = `transform ${duration}ms linear`;
-
-      tile.style.transform =
-        `translate(${moveX}px, ${moveY}px)`;
-
-    });
-
-  });
-
-  setTimeout(() => {
+  animation.onfinish = () => {
     tile.remove();
-  }, duration + 100);
+  };
 
 }
 
-
-/* =====================================
-   START TILE ANIMATION
-===================================== */
-
-const reducedMotion = window.matchMedia(
-  "(prefers-reduced-motion: reduce)"
-);
-
-let tileInterval = null;
 
 function startTileAnimation() {
 
-  if (!tileLayer || !identityPanel) return;
+  if (!identityPanel || !tileAnimation) return;
 
-  if (reducedMotion.matches) return;
-
-  if (tileInterval) return;
-
-  createMovingTile();
-
-  tileInterval = setInterval(() => {
-    createMovingTile();
-  }, 800);
-
-}
-
-
-function stopTileAnimation() {
-
-  clearInterval(tileInterval);
-
-  tileInterval = null;
-
-  if (tileLayer) {
-    tileLayer.replaceChildren();
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
   }
+
+  setInterval(createMovingTile, 800);
 
 }
 
 
 startTileAnimation();
 
-reducedMotion.addEventListener("change", () => {
 
-  if (reducedMotion.matches) {
-    stopTileAnimation();
-  } else {
-    startTileAnimation();
-  }
+/* =====================================
+   06 / PROJECT ICONS
+===================================== */
 
-});
+const githubIcon = `
+  <svg viewBox="0 0 24 24"
+       width="21"
+       height="21"
+       fill="currentColor"
+       aria-hidden="true">
+    <path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.62 5.25-5.11 5.53.4.35.75 1.02.75 2.06v3.08c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/>
+  </svg>
+`;
+
+
+const websiteIcon = `
+  <svg viewBox="0 0 24 24"
+       width="21"
+       height="21"
+       fill="none"
+       stroke="currentColor"
+       stroke-width="1.8"
+       stroke-linecap="round"
+       stroke-linejoin="round"
+       aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/>
+    <path d="M2 12h20"/>
+    <path d="M12 2a15.3 15.3 0 0 1 0 20"/>
+    <path d="M12 2a15.3 15.3 0 0 0 0 20"/>
+  </svg>
+`;
 
 
 /* =====================================
-   HTML SECURITY
+   07 / PROJECT CARD
 ===================================== */
 
-function escapeHTML(value = "") {
+function projectCard(project) {
 
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
-
-}
-
-
-/* =====================================
-   GITHUB PROJECT CARD
-===================================== */
-
-function projectCard(repo) {
-
-  const name = escapeHTML(
-    repo.name.replace(/[-_]/g, " ")
-  );
-
-  const description = escapeHTML(
-    repo.description ||
-    "Open the repository to explore its source code and details."
-  );
-
-  const url = escapeHTML(repo.html_url);
-
-  // Every repository uses its own demo.gif
-  const branch = encodeURIComponent(repo.default_branch || "main");
-
-  const imageUrl =
-    `https://raw.githubusercontent.com/${encodeURIComponent(CONFIG.githubUser)}/${encodeURIComponent(repo.name)}/${branch}/assets/demo.gif`;
+  const name = project.name;
 
   return `
     <article class="project-card">
 
-      <a
-        class="project-image project-image--contain"
-        href="${url}"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <img
-          src="${imageUrl}"
-          alt="${name} project preview"
-          loading="lazy"
-        >
-      </a>
+      ${
+        project.image
+          ? `
+            <a
+              class="project-image project-image--contain"
+              href="${project.github}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="${project.image}"
+                alt="${name} project preview"
+                loading="lazy"
+              >
+            </a>
+          `
+          : `
+            <div class="project-placeholder">
+              ${name}
+            </div>
+          `
+      }
 
       <div class="project-info">
 
         <h3>${name}</h3>
 
-        <p>${description}</p>
+        <p>
+          ${project.description || "Explore the source code and project details."}
+        </p>
 
         <div class="project-meta">
 
           <a
-            href="${url}"
+            href="${project.github}"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="View GitHub repository"
+            title="GitHub"
           >
-            VIEW CODE ↗
+            ${githubIcon}
           </a>
+
+          ${
+            project.website
+              ? `
+                <a
+                  href="${project.website}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Visit project website"
+                  title="Website"
+                >
+                  ${websiteIcon}
+                </a>
+              `
+              : `
+                <span
+                  aria-label="No project website added"
+                  title="Add a Website in GitHub About"
+                  style="opacity: .3; cursor: default;"
+                >
+                  ${websiteIcon}
+                </span>
+              `
+          }
 
         </div>
 
@@ -349,167 +308,75 @@ function projectCard(repo) {
 
 
 /* =====================================
-   IMAGE FALLBACK
+   08 / DISPLAY PROJECTS
 ===================================== */
 
-// If a repository has no demo.gif,
-// show its name instead.
+function displayProjects(data, category) {
 
-function setupProjectImages() {
+  const grid = document.getElementById(category.grid);
+  const projects = data[category.key];
 
-  const images = projectGrid.querySelectorAll(
-    ".project-image img"
-  );
+  if (!grid) return;
 
-  images.forEach(image => {
+  if (!projects || projects.length === 0) {
 
-    image.addEventListener("error", () => {
+    grid.innerHTML = `
+      <p class="loading">
+        No projects found in this category.
+      </p>
+    `;
 
-      const card = image.closest(".project-card");
+    return;
+  }
 
-      if (!card) return;
-
-      const repoName = card.querySelector("h3").textContent;
-
-      const placeholder = document.createElement("div");
-
-      placeholder.className = "project-placeholder";
-
-      placeholder.textContent = repoName;
-
-      image.closest(".project-image").replaceWith(placeholder);
-
-    }, { once: true });
-
-  });
+  grid.innerHTML = projects
+    .map(project => projectCard(project))
+    .join("");
 
 }
 
 
 /* =====================================
-   LOAD FOUR LATEST GITHUB PROJECTS
+   09 / LOAD PROJECTS
 ===================================== */
 
 async function loadProjects() {
 
-  if (!projectGrid || !apiNote) return;
-
-  projectGrid.innerHTML = `
-    <p class="loading">Loading projects from GitHub…</p>
-  `;
-
-  apiNote.textContent = "";
+  if (apiNote) {
+    apiNote.textContent = "Loading projects...";
+  }
 
   try {
 
-    const url =
-      `https://api.github.com/users/${CONFIG.githubUser}/repos?sort=pushed&direction=desc&per_page=100&type=owner`;
-
-    const response = await fetch(url, {
-      headers: {
-        Accept: "application/vnd.github+json"
-      }
-    });
-
-
-    if (!response.ok) {
-
-      if (response.status === 403) {
-        throw new Error(
-          "GitHub temporarily limited requests. Please try again later."
-        );
-      }
-
-      if (response.status === 404) {
-        throw new Error(
-          "GitHub username was not found. Check the username in script.js."
-        );
-      }
-
-      throw new Error(
-        `GitHub could not load projects (HTTP ${response.status}).`
-      );
-
-    }
-
+    const response = await fetch("./projects.json");
 
     const data = await response.json();
 
-    if (!Array.isArray(data)) {
-      throw new Error("GitHub returned an unexpected response.");
+    PROJECT_CATEGORIES.forEach(category => {
+      displayProjects(data, category);
+    });
+
+    if (apiNote) {
+      apiNote.textContent = "";
     }
 
+    console.log("Projects loaded successfully:", data);
 
-    // Exclude forks, archived repositories, and rosaraad.github.io
-    const repos = data
+  } catch (error) {
 
-      .filter(repo =>
-        !repo.fork &&
-        !repo.archived &&
-        repo.name !== "rosaraad.github.io"
-      )
+    console.error("Could not load projects:", error);
 
-      .sort((a, b) => {
-        return new Date(b.pushed_at) - new Date(a.pushed_at);
-      })
-
-      // Show only four projects
-      .slice(0, 4);
-
-
-    if (repos.length === 0) {
-
-      projectGrid.innerHTML = `
-        <p class="loading">
-          No public projects found for this account.
-        </p>
-      `;
-
-      apiNote.textContent =
-        "Only public repositories can be displayed here.";
-
-      return;
-
+    if (apiNote) {
+      apiNote.textContent = "Could not load projects. Please try again later.";
     }
-
-
-    // Display project cards
-    projectGrid.innerHTML = repos
-      .map(projectCard)
-      .join("");
-
-
-    // Check whether each project has a demo.gif
-    setupProjectImages();
-  }
-
-  catch (error) {
-
-    projectGrid.innerHTML = `
-      <div class="loading">
-
-        <p>${escapeHTML(
-      error.message || "Could not load projects."
-    )}</p>
-
-        <a
-          href="https://github.com/${CONFIG.githubUser}?tab=repositories"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          View projects on GitHub ↗
-        </a>
-
-      </div>
-    `;
-
-    apiNote.textContent =
-      "Check your internet connection or GitHub API availability.";
 
   }
 
 }
 
 
-// Load GitHub projects
+/* =====================================
+   10 / START
+===================================== */
+
 loadProjects();
