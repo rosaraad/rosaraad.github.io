@@ -1,1 +1,1 @@
-Visit my personal website: [Rosa Raad](https://rosaraad.github.io/personal-website/)
+Visit my personal website: [Rosa Raad](https://rosaraad.github.io/)
