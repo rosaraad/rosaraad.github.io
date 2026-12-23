@@ -1,0 +1,54 @@
+{
+  "ai": [
+    {
+      "name": "docmind",
+      "description": "An AI-powered document question-answering system for retrieving information from multiple PDF files using Retrieval-Augmented Generation (RAG).",
+      "stars": 0,
+      "pushedAt": "2026-12-18T16:36:16Z",
+      "github": "https://github.com/rosaraad/docmind",
+      "website": "https://docmind-multi-rag.onrender.com/",
+      "image": "https://raw.githubusercontent.com/rosaraad/docmind/main/assets/demo.gif"
+    },
+    {
+      "name": "avanevesht",
+      "description": "An AI-powered Persian speech-to-text and text enhancement application.",
+      "stars": 0,
+      "pushedAt": "2026-12-18T15:54:03Z",
+      "github": "https://github.com/rosaraad/avanevesht",
+      "website": "https://rosaarad-persian-speech-to-text.hf.space/",
+      "image": "https://raw.githubusercontent.com/rosaraad/avanevesht/main/assets/demo.gif"
+    }
+  ],
+  "web": [
+    {
+      "name": "erick cafe",
+      "description": "A responsive front-end coffee shop website built with HTML, Tailwind CSS, DaisyUI, and Swiper.js. This project focuses on translating a Figma design into a clean, responsive user interface.",
+      "stars": 2,
+      "pushedAt": "2026-11-11T09:22:44Z",
+      "github": "https://github.com/rosaraad/erick-cafe",
+      "website": "https://rosaraad.github.io/erick-cafe/",
+      "image": "https://raw.githubusercontent.com/rosaraad/erick-cafe/main/assets/demo.gif"
+    },
+    {
+      "name": "golestan",
+      "description": "A front-end clone of the Golestan website built with HTML and Tailwind CSS. Created as my first Tailwind CSS project to practice utility-first styling and UI development.",
+      "stars": 1,
+      "pushedAt": "2026-12-09T08:26:34Z",
+      "github": "https://github.com/rosaraad/golestan",
+      "website": "https://rosaraad.github.io/golestan/",
+      "image": null
+    }
+  ],
+  "game": [
+    {
+      "name": "chrome dino game",
+      "description": "A Chrome Dino-inspired game built with Python and Pygame.",
+      "stars": 0,
+      "pushedAt": "2026-12-23T17:03:34Z",
+      "github": "https://github.com/rosaraad/chrome-dino-game",
+      "website": "",
+      "image": "https://raw.githubusercontent.com/rosaraad/chrome-dino-game/main/Assets/Demo/demo.gif"
+    }
+  ],
+  "updatedAt": "2026-12-23T17:52:05.515Z"
+}
