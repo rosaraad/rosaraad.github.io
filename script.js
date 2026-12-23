@@ -225,7 +225,7 @@ const websiteIcon = `
 
 function projectCard(project) {
 
-  const name = project.name;
+  const name = project.name.replace(/\b\w/g, char => char.toUpperCase());
 
   return `
     <article class="project-card">
