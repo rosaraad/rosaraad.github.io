@@ -440,10 +440,14 @@ async function loadProjects() {
     }
 
 
-    // Exclude forks and archived repositories
+    // Exclude forks, archived repositories, and personal-website
     const repos = data
 
-      .filter(repo => !repo.fork && !repo.archived)
+      .filter(repo =>
+        !repo.fork &&
+        !repo.archived &&
+        repo.name !== "personal-website"
+      )
 
       .sort((a, b) => {
         return new Date(b.pushed_at) - new Date(a.pushed_at);
@@ -509,5 +513,3 @@ async function loadProjects() {
 
 // Load GitHub projects
 loadProjects();
-
-
