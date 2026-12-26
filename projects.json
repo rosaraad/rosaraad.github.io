@@ -1,0 +1,90 @@
+{
+  "ai": [
+    {
+      "name": "docmind",
+      "description": "An AI-powered document question-answering system for retrieving information from multiple PDF files using Retrieval-Augmented Generation (RAG).",
+      "stars": 0,
+      "pushedAt": "2026-12-18T16:36:16Z",
+      "github": "https://github.com/rosaraad/docmind",
+      "website": "https://docmind-multi-rag.onrender.com/",
+      "image": "https://raw.githubusercontent.com/rosaraad/docmind/main/assets/demo.gif"
+    },
+    {
+      "name": "avanevesht",
+      "description": "An AI-powered Persian speech-to-text and text enhancement application.",
+      "stars": 0,
+      "pushedAt": "2026-12-18T15:54:03Z",
+      "github": "https://github.com/rosaraad/avanevesht",
+      "website": "https://rosaarad-persian-speech-to-text.hf.space/",
+      "image": "https://raw.githubusercontent.com/rosaraad/avanevesht/main/assets/demo.gif"
+    },
+    {
+      "name": "datakala",
+      "description": "An AI-powered application for extracting structured product information from Persian customer reviews",
+      "stars": 0,
+      "pushedAt": "2026-12-18T15:52:09Z",
+      "github": "https://github.com/rosaraad/datakala",
+      "website": "https://product-information-extraction.onrender.com/",
+      "image": "https://raw.githubusercontent.com/rosaraad/datakala/main/assets/demo.gif"
+    },
+    {
+      "name": "customer intention prediction",
+      "description": "ُTraining a Machine Learning model to predict customer purchase intentions in e-commerce websites.",
+      "stars": 0,
+      "pushedAt": "2026-12-15T19:29:04Z",
+      "github": "https://github.com/rosaraad/customer-intention-prediction",
+      "website": "https://customer-intention-prediction.streamlit.app/",
+      "image": null
+    }
+  ],
+  "web": [
+    {
+      "name": "erick cafe",
+      "description": "A responsive front-end coffee shop website built with HTML, Tailwind CSS, DaisyUI, and Swiper.js. This project focuses on translating a Figma design into a clean, responsive user interface.",
+      "stars": 2,
+      "pushedAt": "2026-12-23T19:26:35Z",
+      "github": "https://github.com/rosaraad/erick-cafe",
+      "website": "https://rosaraad.github.io/erick-cafe/",
+      "image": "https://raw.githubusercontent.com/rosaraad/erick-cafe/main/assets/demo.gif"
+    },
+    {
+      "name": "autorent",
+      "description": "A front-end clone of a car rental website built with HTML, Tailwind CSS, and DaisyUI. Created to practice translating Figma designs into clean user interfaces.",
+      "stars": 1,
+      "pushedAt": "2026-12-23T19:29:32Z",
+      "github": "https://github.com/rosaraad/autorent",
+      "website": "https://rosaraad.github.io/autorent/",
+      "image": "https://raw.githubusercontent.com/rosaraad/autorent/main/assets/demo.gif"
+    },
+    {
+      "name": "golestan",
+      "description": "A front-end clone of the Golestan website built with HTML and Tailwind CSS. Created as my first Tailwind CSS project to practice utility-first styling and UI development.",
+      "stars": 1,
+      "pushedAt": "2026-12-09T08:26:34Z",
+      "github": "https://github.com/rosaraad/golestan",
+      "website": "https://rosaraad.github.io/golestan/",
+      "image": null
+    },
+    {
+      "name": "digikala",
+      "description": "A front-end clone of the Digikala website built using only HTML and CSS. This project was created for practicing layout design and web development.",
+      "stars": 1,
+      "pushedAt": "2026-08-12T13:33:11Z",
+      "github": "https://github.com/rosaraad/digikala",
+      "website": "https://rosaraad.github.io/digikala/",
+      "image": "https://raw.githubusercontent.com/rosaraad/digikala/main/assets/demo.gif"
+    }
+  ],
+  "game": [
+    {
+      "name": "chrome dino game",
+      "description": "A Chrome Dino-inspired game built with Python and Pygame.",
+      "stars": 0,
+      "pushedAt": "2026-12-23T17:03:34Z",
+      "github": "https://github.com/rosaraad/chrome-dino-game",
+      "website": "",
+      "image": "https://raw.githubusercontent.com/rosaraad/chrome-dino-game/main/Assets/Demo/demo.gif"
+    }
+  ],
+  "updatedAt": "2026-12-26T16:23:11.336Z"
+}
