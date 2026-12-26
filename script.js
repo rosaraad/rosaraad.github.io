@@ -54,15 +54,61 @@ if (yearElement) {
 
 function getGridInfo() {
 
-  if (!identityPanel) return null;
+  if (!identityPanel || !tileAnimation) return null;
 
   const panel = identityPanel.getBoundingClientRect();
   const style = getComputedStyle(identityPanel);
 
-  const backgroundWidth = parseFloat(style.backgroundSize);
-  const backgroundHeight = backgroundWidth * 480 / 600;
+  const backgroundSize = style.backgroundSize.trim();
 
-  const size = backgroundWidth * 60 / 600;
+  const imageWidth = 600;
+  const imageHeight = 480;
+
+  let backgroundWidth;
+  let backgroundHeight;
+
+  if (backgroundSize === "cover" || backgroundSize === "contain") {
+
+    const scale = backgroundSize === "cover"
+      ? Math.max(panel.width / imageWidth, panel.height / imageHeight)
+      : Math.min(panel.width / imageWidth, panel.height / imageHeight);
+
+    backgroundWidth = imageWidth * scale;
+    backgroundHeight = imageHeight * scale;
+
+  } else {
+
+    const values = backgroundSize.split(/\s+/);
+
+    const widthValue = parseFloat(values[0]);
+
+    if (!Number.isFinite(widthValue)) return null;
+
+    if (values[0].endsWith("%")) {
+      backgroundWidth = panel.width * widthValue / 100;
+    } else {
+      backgroundWidth = widthValue;
+    }
+
+    if (values[1] && values[1] !== "auto") {
+
+      const heightValue = parseFloat(values[1]);
+
+      if (Number.isFinite(heightValue)) {
+        backgroundHeight = values[1].endsWith("%")
+          ? panel.height * heightValue / 100
+          : heightValue;
+      }
+
+    }
+
+    if (!backgroundHeight) {
+      backgroundHeight = backgroundWidth * imageHeight / imageWidth;
+    }
+
+  }
+
+  const size = backgroundWidth * 60 / imageWidth;
 
   const originX = (panel.width - backgroundWidth) / 2;
   const originY = (panel.height - backgroundHeight) / 2;
@@ -87,11 +133,15 @@ function createMovingTile() {
 
   if (!identityPanel || !tileAnimation) return;
 
-  if (tileAnimation.children.length >= 8) return;
+  const isMobile = window.matchMedia("(max-width: 760px)").matches;
+
+  const maxTiles = isMobile ? 3 : 8;
+
+  if (tileAnimation.children.length >= maxTiles) return;
 
   const grid = getGridInfo();
 
-  if (!grid || !grid.size) return;
+  if (!grid || !Number.isFinite(grid.size) || grid.size <= 0) return;
 
   const size = grid.size;
 
@@ -100,6 +150,8 @@ function createMovingTile() {
   tile.className = "moving-tile";
   tile.style.width = `${size}px`;
   tile.style.height = `${size}px`;
+  tile.style.position = "absolute";
+  tile.style.willChange = "transform";
 
   tileAnimation.appendChild(tile);
 
@@ -155,8 +207,9 @@ function createMovingTile() {
       }
     ],
     {
-      duration: randomNumber(4000, 7000),
-      easing: "linear"
+      duration: randomNumber(4500, 7500),
+      easing: "linear",
+      fill: "forwards"
     }
   );
 
@@ -167,6 +220,9 @@ function createMovingTile() {
 }
 
 
+let tileAnimationInterval = null;
+
+
 function startTileAnimation() {
 
   if (!identityPanel || !tileAnimation) return;
@@ -175,12 +231,42 @@ function startTileAnimation() {
     return;
   }
 
-  setInterval(createMovingTile, 800);
+  if (tileAnimationInterval) {
+    clearInterval(tileAnimationInterval);
+  }
+
+  const isMobile = window.matchMedia("(max-width: 760px)").matches;
+
+  const interval = isMobile ? 1300 : 800;
+
+  tileAnimationInterval = setInterval(() => {
+
+    if (document.hidden) return;
+
+    createMovingTile();
+
+  }, interval);
 
 }
 
 
 startTileAnimation();
+
+
+window.addEventListener("resize", () => {
+
+  if (!identityPanel || !tileAnimation) return;
+
+  const isMobile = window.matchMedia("(max-width: 760px)").matches;
+  const maxTiles = isMobile ? 3 : 8;
+
+  while (tileAnimation.children.length > maxTiles) {
+    tileAnimation.lastElementChild.remove();
+  }
+
+  startTileAnimation();
+
+});
 
 
 /* =====================================
@@ -342,29 +428,65 @@ function initializeProjectSwiper(container, projectCount) {
     return;
   }
 
+  if (!container) return;
+
   if (container.swiper) {
     container.swiper.destroy(true, true);
   }
+
+  const isMobile = window.matchMedia("(max-width: 760px)").matches;
+
+  const canLoop = projectCount >= 3;
+  const canAutoplay = projectCount >= 3;
 
   new Swiper(container, {
 
     slidesPerView: 2,
     spaceBetween: 13,
 
-    speed: 750,
+    speed: isMobile ? 650 : 750,
 
-    loop: projectCount >= 4,
+    loop: canLoop,
 
-    autoplay: projectCount > 2 ? {
-      delay: 2800,
+    loopAdditionalSlides: canLoop ? 2 : 0,
+
+    autoplay: canAutoplay ? {
+      delay: isMobile ? 3500 : 2800,
       disableOnInteraction: false,
-      pauseOnMouseEnter: true,
-      reverseDirection: true
+      pauseOnMouseEnter: !isMobile,
+      reverseDirection: true,
+      waitForTransition: true
     } : false,
 
-    grabCursor: true,
+    grabCursor: !isMobile,
+
+    allowTouchMove: true,
+
+    simulateTouch: true,
+
+    touchRatio: 1,
+
+    touchAngle: 45,
+
+    threshold: 5,
+
+    longSwipes: true,
+
+    longSwipesRatio: 0.2,
+
+    resistance: true,
+
+    resistanceRatio: 0.65,
+
+    preventClicks: true,
+
+    preventClicksPropagation: true,
 
     watchOverflow: true,
+
+    observer: true,
+
+    observeParents: true,
 
     breakpoints: {
 
