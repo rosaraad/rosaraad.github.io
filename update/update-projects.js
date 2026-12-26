@@ -95,7 +95,7 @@ function getTopProjects(repositories, category) {
 
       return new Date(b.pushed_at) - new Date(a.pushed_at);
     })
-    .slice(0, 2);
+    .slice(0, 4);
 }
 
 
