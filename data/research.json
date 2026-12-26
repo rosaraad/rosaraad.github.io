@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Clinical Question Answering from Electronic Health Records via NLI-Based Verification",
+    "type": "Conference presentation",
+    "event": "BAIC 2026",
+    "year": "2026",
+    "description": "Research on evidence-aware clinical question answering, combining medical retrieval, answer generation and Natural Language Inference-based verification.",
+    "methods": [
+      "MedCPT",
+      "Qwen2.5-3B-Instruct",
+      "DeBERTa-v3-small",
+      "Platt scaling"
+    ]
+  },
+  {
+    "title": "The Design and Evaluation of a Novel Framework Based on Electronic Health Records, LLMs, and RAG for Intelligent Medical Question Answering",
+    "type": "M.Sc. thesis",
+    "event": "Razi University",
+    "year": "Ongoing",
+    "description": "A research framework for structuring medical questions, retrieving evidence from medical sources and generating grounded answers."
+  }
+]

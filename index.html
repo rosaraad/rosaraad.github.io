@@ -1,49 +1,92 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Rosa Raad — AI engineer, researcher and educator. A personal portfolio of intelligent applications, research and teaching.">
+  <meta name="description"
+    content="Rosa Raad — AI engineer, researcher and educator. A personal portfolio of intelligent applications, research and teaching.">
   <meta name="theme-color" content="#080808">
+
   <title>Rosa Raad — Portfolio</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
   <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
   <script src="script.js" defer></script>
 </head>
+
 <body>
   <main class="split-layout" id="home">
+
     <aside class="identity-panel" aria-label="Rosa Raad identity panel">
       <div class="identity-overlay"></div>
       <div class="tile-animation" aria-hidden="true"></div>
+
       <div class="identity-content">
         <div class="identity-main">
-          <p class="eyebrow">PERSONAL PORTFOLIO <span>— 2026</span></p>
           <h1>Rosa<br>Raad<span class="name-period">.</span></h1>
-          <p class="role">Artificial Intelligence<br>Engineer &amp; Researcher</p>
-          <p class="identity-note">Building intelligent applications.<br>Exploring ideas. Sharing what I learn.</p>
+
+          <p class="role">
+            Artificial Intelligence<br>
+            Engineer &amp; Researcher
+          </p>
+
+          <p class="identity-note">
+            Building intelligent applications.<br>
+            Exploring ideas. Sharing what I learn.
+          </p>
+
           <nav class="social-list" aria-label="Social links">
-            <a href="https://www.linkedin.com/in/rosa-raad/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564v11.452z"/></svg>
+            <a href="https://www.linkedin.com/in/rosa-raad/" target="_blank" rel="noopener noreferrer"
+              aria-label="LinkedIn" title="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564v11.452z" />
+              </svg>
             </a>
-            <a href="https://scholar.google.com/citations?user=djSoOZ0AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-6 10 6-10 6L2 9Z"/><path d="M6 12v5c3.5 3 8.5 3 12 0v-5M22 9v7"/></svg>
+
+            <a href="https://scholar.google.com/citations?user=djSoOZ0AAAAJ&amp;hl=en" target="_blank"
+              rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m2 9 10-6 10 6-10 6L2 9Z" />
+                <path d="M6 12v5c3.5 3 8.5 3 12 0v-5M22 9v7" />
+              </svg>
             </a>
-            <a href="https://github.com/rosaraad" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.1-1.5 6.1-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6S17.5.2 14 2.5a13.2 13.2 0 0 0-7 0C3.5.2 2.3 1.5 2.3 1.5a4.8 4.8 0 0 0-.1 3.6A5.2 5.2 0 0 0 .8 8.7c0 5.2 3.1 6.4 6.1 6.7A3.4 3.4 0 0 0 6 18.1V22"/></svg>
+
+            <a href="https://github.com/rosaraad" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+              title="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.1-1.5 6.1-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6S17.5.2 14 2.5a13.2 13.2 0 0 0-7 0C3.5.2 2.3 1.5 2.3 1.5a4.8 4.8 0 0 0-.1 3.6A5.2 5.2 0 0 0 .8 8.7c0 5.2 3.1 6.4 6.1 6.7A3.4 3.4 0 0 0 6 18.1V22" />
+              </svg>
             </a>
+
             <a href="https://docs.google.com/document/d/190YNMFxVTPOnUr_9MtGnjUY-rqFoLe5UaxjV28U35pY/export?format=pdf"
               target="_blank" rel="noopener noreferrer" aria-label="Download CV" title="Download CV">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4" />
+              </svg>
             </a>
+
             <a href="mailto:rosa.a.raad@gmail.com" aria-label="Email" title="Email">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="1" />
+                <path d="m3 7 9 6 9-6" />
+              </svg>
             </a>
           </nav>
         </div>
+
         <div class="identity-footer">
-          <span>BASED IN — OPEN TO IDEAS</span>
+          <span>BASED IN TEHRAN</span>
           <span class="availability"><i></i> AVAILABLE FOR COLLABORATION</span>
         </div>
       </div>
@@ -51,119 +94,282 @@
 
     <section class="content-panel" aria-label="Portfolio content">
       <div class="content-inner">
+
         <header class="content-header">
-          <a class="wordmark" href="#home">RR<span>.</span></a>
           <nav class="main-nav" aria-label="Main navigation">
             <a href="#about">About</a>
-            <a href="#work">Work</a>
+            <a href="#projects">Projects</a>
             <a href="#research">Research</a>
+            <a href="#teaching">Teaching</a>
             <a href="#journey">Journey</a>
+            <a href="#skills">Skills</a>
             <a href="#notes">Notes</a>
+            <a href="#contact">Contact</a>
           </nav>
-          <a class="contact-link" href="#contact">LET'S TALK <b>↗</b></a>
         </header>
 
-        <section class="hero-intro content-section" id="intro">
-          <div class="hero-kicker"><span class="blue-dot"></span> ENGINEERING · RESEARCH · EDUCATION</div>
-          <h2>Turning ideas into<br><em>intelligent experiences.</em></h2>
-          <p class="hero-copy">I’m Rosa — an AI specialist interested in building practical applications with intelligent models, APIs and thoughtful engineering. I move between developing software, exploring research questions and teaching what I learn.</p>
-          <div class="hero-actions">
-            <a class="text-link" href="#work">Explore selected work <span>↓</span></a>
-            <a class="text-link muted-link" href="https://github.com/rosaraad" target="_blank" rel="noopener noreferrer">GitHub profile <span>↗</span></a>
-          </div>
-          <div class="hero-index"><span>01 / 09</span><span>SCROLL TO EXPLORE</span></div>
-        </section>
-
         <section class="content-section" id="about">
-          <div class="section-title"><span>01</span><h2>A little about me</h2></div>
-          <p class="about-copy">I’m an M.Sc. student in Artificial Intelligence at Razi University, with a background in Computer Engineering. I enjoy bringing models and software together — from LLM-powered tools and retrieval systems to APIs and user-facing applications. Alongside development and research, I teach programming and AI, and enjoy making complex ideas easier to understand.</p>
+          <div class="section-title">
+            <span>01</span>
+            <h2>A little about me</h2>
+          </div>
+
+          <p class="about-copy">
+            I’m Rosa — an AI specialist and master's student interested in building practical applications with
+            intelligent models, APIs and thoughtful engineering. I move between developing software, exploring
+            research questions and teaching what I learn. I enjoy bringing models and software together — from
+            LLM-powered tools and retrieval systems to APIs and user-facing applications. Alongside development
+            and research, I teach programming and AI, and enjoy making complex ideas easier to understand.
+          </p>
+
           <div class="about-columns">
-            <article><span class="mini-label">I BUILD</span><p>AI-powered applications, API-driven systems and useful software experiences.</p></article>
-            <article><span class="mini-label">I EXPLORE</span><p>LLMs, RAG, NLP, biomedical text processing and evidence-grounded QA.</p></article>
-            <article><span class="mini-label">I SHARE</span><p>Knowledge through teaching, practical exercises and technical notes.</p></article>
+            <article>
+              <span class="mini-label">I BUILD</span>
+              <p>AI-powered applications, API-driven systems and useful software experiences.</p>
+            </article>
+            <article>
+              <span class="mini-label">I EXPLORE</span>
+              <p>LLMs, RAG, NLP, biomedical text processing and evidence-grounded QA.</p>
+            </article>
+            <article>
+              <span class="mini-label">I SHARE</span>
+              <p>Knowledge through teaching and practical exercises.</p>
+            </article>
           </div>
         </section>
 
-        <section class="content-section" id="work">
-          <div class="section-title project-heading"><div><span>02</span><h2>Selected work</h2></div><a href="https://github.com/rosaraad" target="_blank" rel="noopener noreferrer">ALL REPOSITORIES ↗</a></div>
-          <p class="section-note">A selection of applications and experiments across AI and software development.</p>
-          <div class="project-category">
-            <div class="project-category-heading"><span>A</span><h3>AI &amp; Intelligent Applications</h3></div>
-            <div class="project-grid" id="aiProjectGrid"><p class="loading">Loading projects…</p></div>
+        <section class="content-section" id="projects">
+          <div class="section-title project-heading">
+            <div>
+              <span>02</span>
+              <h2>Projects</h2>
+            </div>
+            <a href="https://github.com/rosaraad" target="_blank" rel="noopener noreferrer">Visit GitHub ↗</a>
           </div>
+
+          <p class="section-note">
+            A selection of applications and experiments across AI and software development.
+          </p>
+
           <div class="project-category">
-            <div class="project-category-heading"><span>B</span><h3>Web &amp; Software Development</h3></div>
-            <div class="project-grid" id="webProjectGrid"><p class="loading">Loading projects…</p></div>
+            <div class="project-category-heading">
+              <span>A</span>
+              <h3>AI &amp; Intelligent Applications</h3>
+            </div>
+
+            <div class="project-grid swiper" id="aiProjectGrid">
+              <div class="swiper-wrapper">
+                <p class="loading">Loading projects…</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-category">
+            <div class="project-category-heading">
+              <span>B</span>
+              <h3>Web &amp; Software Development</h3>
+            </div>
+
+            <div class="project-grid swiper" id="webProjectGrid">
+              <div class="swiper-wrapper">
+                <p class="loading">Loading projects…</p>
+              </div>
+            </div>
           </div>
         </section>
 
         <section class="content-section" id="research">
-          <div class="section-title"><span>03</span><h2>Research &amp; ideas</h2></div>
-          <p class="about-copy compact-copy">My research interests sit at the intersection of language technologies, information retrieval and real-world healthcare applications.</p>
-          <article class="research-feature">
-            <div class="research-meta"><span>FEATURED PRESENTATION</span><span>BAIC · 2026</span></div>
-            <h3>Clinical Question Answering from Electronic Health Records via NLI-Based Verification</h3>
-            <p>Research on evidence-aware clinical question answering, combining medical retrieval, answer generation and Natural Language Inference-based verification.</p>
-            <div class="tag-list"><span>MedCPT</span><span>Qwen2.5</span><span>DeBERTa-v3</span><span>NLI</span></div>
-            <a class="inline-link" href="https://scholar.google.com/citations?user=djSoOZ0AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">View research profile ↗</a>
-          </article>
-          <div class="research-bottom">
-            <article><span class="mini-label">CURRENT RESEARCH</span><h3>MEDORA</h3><p>A framework exploring EHRs, LLMs and RAG for intelligent medical question answering.</p></article>
-            <article><span class="mini-label">INTERESTS</span><p>Biomedical NLP · Retrieval-Augmented Generation · Medical QA · Evidence-grounded systems</p></article>
+          <div class="section-title project-heading">
+            <div>
+              <span>03</span>
+              <h2>Research</h2>
+            </div>
+            <a href="https://scholar.google.com/citations?user=djSoOZ0AAAAJ&amp;hl=en" target="_blank"
+              rel="noopener noreferrer">
+              Visit Google Scholar ↗
+            </a>
           </div>
-        </section>
 
-        <section class="content-section" id="journey">
-          <div class="section-title"><span>04</span><h2>The journey so far</h2></div>
-          <div class="timeline">
-            <article class="timeline-item"><div class="item-date">2025 — NOW</div><div><h3>Teaching Programming &amp; AI</h3><p>Aiolearn Academy</p><small>Teaching Python, machine learning, deep learning and AI tools through practical, project-based learning.</small></div></article>
-            <article class="timeline-item"><div class="item-date">2024 — NOW</div><div><h3>M.Sc. in Artificial Intelligence</h3><p>Razi University · Kermanshah, Iran</p><small>Research focus: EHRs, LLMs, RAG and intelligent medical question answering.</small></div></article>
-            <article class="timeline-item"><div class="item-date">2020 — 2023</div><div><h3>B.Sc. in Computer Engineering</h3><p>Razi University · Kermanshah, Iran</p><small>Graduated in three years; ranked first among 70 graduates in the program.</small></div></article>
-          </div>
+          <p class="about-copy compact-copy">
+            My research interests sit at the intersection of language technologies, information retrieval and
+            real-world healthcare applications.
+          </p>
+
+          <article class="research-feature">
+            <div class="research-meta">
+              <span>FEATURED PRESENTATION</span>
+              <span>BAIC · 2026</span>
+            </div>
+
+            <h3>Clinical Question Answering from Electronic Health Records via NLI-Based Verification</h3>
+
+            <p>
+              Research on evidence-aware clinical question answering, combining medical retrieval, answer
+              generation and Natural Language Inference-based verification.
+            </p>
+
+            <div class="tag-list">
+              <span>MedCPT</span>
+              <span>Qwen2.5</span>
+              <span>DeBERTa-v3</span>
+              <span>NLI</span>
+            </div>
+          </article>
         </section>
 
         <section class="content-section" id="teaching">
-          <div class="section-title"><span>05</span><h2>Teaching &amp; mentoring</h2></div>
-          <p class="about-copy compact-copy">I enjoy helping people move from understanding a concept to building something with it. My teaching combines clear explanations, hands-on practice and small projects.</p>
-          <div class="teaching-stats">
-            <div><strong>50<span>+</span></strong><small>GROUP &amp; PRIVATE CLASSES</small></div>
-            <div><strong>100<span>+</span></strong><small>STUDENTS TAUGHT</small></div>
-            <div><strong>7–50</strong><small>STUDENT AGE RANGE</small></div>
+          <div class="section-title">
+            <span>04</span>
+            <h2>Teaching &amp; mentoring</h2>
           </div>
-          <div class="tag-list"><span>Python</span><span>Machine Learning</span><span>Deep Learning</span><span>Computer Vision</span><span>NLP</span><span>AI Tools</span></div>
+
+          <p class="about-copy compact-copy">
+            I enjoy helping people move from understanding a concept to building something with it. My teaching
+            combines clear explanations, hands-on practice and small projects.
+          </p>
+
+          <div class="teaching-stats">
+            <div>
+              <strong><span class="counter" data-target="50">0</span><span>+</span></strong>
+              <small>GROUP &amp; PRIVATE CLASSES</small>
+            </div>
+            <div>
+              <strong><span class="counter" data-target="100">0</span><span>+</span></strong>
+              <small>STUDENTS TAUGHT</small>
+            </div>
+            <div>
+              <strong><span class="counter" data-target="7">0</span>–<span class="counter"
+                  data-target="50">0</span></strong>
+              <small>STUDENT AGE RANGE</small>
+            </div>
+          </div>
+
+          <div class="tag-list">
+            <span>Python</span>
+            <span>Machine Learning</span>
+            <span>Deep Learning</span>
+            <span>Computer Vision</span>
+            <span>NLP</span>
+            <span>AI Tools</span>
+          </div>
         </section>
 
+
+        <section class="content-section" id="journey">
+          <div class="section-title">
+            <span>05</span>
+            <h2>The journey so far</h2>
+          </div>
+
+          <div class="timeline">
+            <article class="timeline-item">
+              <div class="item-date">2025 — NOW</div>
+              <div>
+                <h3>Teaching Programming &amp; AI</h3>
+                <p>Aiolearn Academy</p>
+                <small>Teaching Python, machine learning, deep learning and AI tools through practical, project-based
+                  learning.</small>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <div class="item-date">2024 — NOW</div>
+              <div>
+                <h3>M.Sc. in Artificial Intelligence</h3>
+                <p>Razi University · Kermanshah, Iran</p>
+                <small>Research focus: EHRs, LLMs, RAG and intelligent medical question answering.</small>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <div class="item-date">2020 — 2023</div>
+              <div>
+                <h3>B.Sc. in Computer Engineering</h3>
+                <p>Razi University · Kermanshah, Iran</p>
+                <small>Graduated in three years; ranked first among 70 graduates in the program.</small>
+              </div>
+            </article>
+          </div>
+        </section>
+
+
         <section class="content-section" id="skills">
-          <div class="section-title"><span>06</span><h2>Tools of the trade</h2></div>
+          <div class="section-title">
+            <span>06</span>
+            <h2>Tools of the trade</h2>
+          </div>
+
           <div class="skill-list">
-            <article><h3>LLMs &amp; Generative AI</h3><p>Transformers <i>/</i> RAG <i>/</i> Prompt Engineering <i>/</i> AI Agents</p></article>
-            <article><h3>Machine Learning</h3><p>PyTorch <i>/</i> TensorFlow <i>/</i> Scikit-learn <i>/</i> NumPy</p></article>
-            <article><h3>NLP &amp; Speech AI</h3><p>Biomedical NLP <i>/</i> Embeddings <i>/</i> Semantic Search <i>/</i> Whisper</p></article>
-            <article><h3>Backend &amp; APIs</h3><p>Python <i>/</i> FastAPI <i>/</i> Flask <i>/</i> REST APIs <i>/</i> Pydantic</p></article>
-            <article><h3>Frontend</h3><p>HTML <i>/</i> CSS <i>/</i> JavaScript <i>/</i> React</p></article>
-            <article><h3>Tools &amp; Deployment</h3><p>Git <i>/</i> Hugging Face <i>/</i> FAISS <i>/</i> MLflow</p></article>
+            <article>
+              <h3>LLMs &amp; Generative AI</h3>
+              <p>Transformers <i>/</i> RAG <i>/</i> Prompt Engineering <i>/</i> AI Agents</p>
+            </article>
+            <article>
+              <h3>Machine Learning</h3>
+              <p>PyTorch <i>/</i> TensorFlow <i>/</i> Scikit-learn <i>/</i> NumPy</p>
+            </article>
+            <article>
+              <h3>NLP &amp; Speech AI</h3>
+              <p>Biomedical NLP <i>/</i> Embeddings <i>/</i> Semantic Search <i>/</i> Whisper</p>
+            </article>
+            <article>
+              <h3>Backend &amp; APIs</h3>
+              <p>Python <i>/</i> FastAPI <i>/</i> Flask <i>/</i> REST APIs <i>/</i> Pydantic</p>
+            </article>
+            <article>
+              <h3>Frontend</h3>
+              <p>HTML <i>/</i> CSS <i>/</i> JavaScript <i>/</i> React</p>
+            </article>
+            <article>
+              <h3>Tools &amp; Deployment</h3>
+              <p>Git <i>/</i> Hugging Face <i>/</i> FAISS <i>/</i> MLflow</p>
+            </article>
           </div>
         </section>
 
         <section class="content-section" id="notes">
-          <div class="section-title"><span>07</span><h2>Notes from the process</h2></div>
-          <p class="section-note">Small ideas, lessons and things I’m exploring. This space will grow as I document more of the process.</p>
-          <div class="notes-grid" id="notesGrid"></div>
-          <div class="now-card">
-            <div><span class="mini-label">A SMALL NOW PAGE</span><h3>Currently exploring</h3></div>
-            <ul><li>Building MEDORA, a medical question-answering research framework.</li><li>Exploring practical LLM and RAG application patterns.</li><li>Connecting research ideas with usable software.</li></ul>
+          <div class="section-title">
+            <span>07</span>
+            <h2>Notes</h2>
           </div>
+
+          <p class="section-note">
+            Small ideas, lessons and things I’m exploring.
+          </p>
+
+          <div class="notes-grid" id="notesGrid"></div>
+
         </section>
 
         <section class="content-section contact-section" id="contact">
-          <div class="section-title"><span>08</span><h2>Have something in mind?</h2></div>
-          <p class="contact-copy">I’m always interested in thoughtful projects, research conversations and opportunities to build useful things together.</p>
-          <a class="email-cta" href="mailto:rosa.a.raad@gmail.com">rosa.a.raad@gmail.com <span>↗</span></a>
-          <div class="contact-socials"><a href="https://www.linkedin.com/in/rosa-raad/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/rosaraad" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://scholar.google.com/citations?user=djSoOZ0AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a></div>
+          <div class="section-title">
+            <span>08</span>
+            <h2>Have something in mind?</h2>
+          </div>
+
+          <p class="contact-copy">
+            I’m always interested in thoughtful projects, research conversations and opportunities to build useful
+            things together.
+          </p>
+
+          <a class="email-cta" href="mailto:rosa.a.raad@gmail.com">rosa.a.raad@gmail.com</a>
+
+          <div class="contact-socials">
+            <a href="https://www.linkedin.com/in/rosa-raad/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/rosaraad" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://scholar.google.com/citations?user=djSoOZ0AAAAJ&amp;hl=en" target="_blank"
+              rel="noopener noreferrer">Google Scholar</a>
+          </div>
         </section>
-        <footer class="site-footer"><span>© <span id="year"></span> ROSA RAAD</span><span>DESIGNED WITH INTENTION · BUILT WITH CURIOSITY</span><a href="#home">BACK TO TOP ↑</a></footer>
+
+        <footer class="site-footer">
+          <span>© <span id="year"></span> ROSA RAAD</span>
+          <a href="#home">BACK TO TOP ↑</a>
+        </footer>
+
       </div>
     </section>
   </main>
 </body>
+
 </html>

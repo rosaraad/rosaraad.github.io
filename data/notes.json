@@ -1,0 +1,22 @@
+[
+  {
+    "category": "CURIOSITY",
+    "title": "Things worth exploring",
+    "description": "Interesting ideas, questions and topics that catch my attention."
+  },
+  {
+    "category": "DISCOVERIES",
+    "title": "Little things I’ve learned",
+    "description": "Small discoveries and unexpected things I find along the way."
+  },
+  {
+    "category": "THOUGHTS",
+    "title": "A collection of thoughts",
+    "description": "Random reflections, observations and ideas worth keeping."
+  },
+  {
+    "category": "INSPIRATION",
+    "title": "Things that inspire me",
+    "description": "Books, websites, people and little details that spark new ideas."
+  }
+]

@@ -37,7 +37,6 @@ const PROJECT_CATEGORIES = [
 const identityPanel = document.querySelector(".identity-panel");
 const tileAnimation = document.querySelector(".tile-animation");
 const yearElement = document.getElementById("year");
-const apiNote = document.getElementById("apiNote");
 
 
 /* =====================================
@@ -52,9 +51,6 @@ if (yearElement) {
 /* =====================================
    05 / MOVING BACKGROUND TILES
 ===================================== */
-
-// SVG dimensions: 600 x 480
-// Each background tile: 60 x 60
 
 function getGridInfo() {
 
@@ -95,7 +91,7 @@ function createMovingTile() {
 
   const grid = getGridInfo();
 
-  if (!grid) return;
+  if (!grid || !grid.size) return;
 
   const size = grid.size;
 
@@ -215,7 +211,22 @@ const websiteIcon = `
     <circle cx="12" cy="12" r="10"/>
     <path d="M2 12h20"/>
     <path d="M12 2a15.3 15.3 0 0 1 0 20"/>
-    <path d="M12 2a15.3 15.3 0 0 0 0 20"/>
+    <path d="M12 2a15.3 15.3 0 0 0 0-20"/>
+  </svg>
+`;
+
+
+const arrowIcon = `
+  <svg viewBox="0 0 24 24"
+       width="17"
+       height="17"
+       fill="none"
+       stroke="currentColor"
+       stroke-width="1.7"
+       stroke-linecap="round"
+       stroke-linejoin="round"
+       aria-hidden="true">
+    <path d="M7 17L17 7M7 7h10v10"/>
   </svg>
 `;
 
@@ -231,36 +242,56 @@ function projectCard(project) {
   return `
     <article class="project-card">
 
-      ${
-        project.image
-          ? `
-            <a
-              class="project-image project-image--contain"
-              href="${project.github}"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                src="${project.image}"
-                alt="${name} project preview"
-                loading="lazy"
+      <div class="project-card__visual">
+
+        ${
+          project.image
+            ? `
+              <a
+                class="project-image project-image--contain"
+                href="${project.github}"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View ${name} on GitHub"
               >
-            </a>
-          `
-          : `
-            <div class="project-placeholder">
-              ${name}
-            </div>
-          `
-      }
+                <img
+                  src="${project.image}"
+                  alt="${name} project preview"
+                  loading="lazy"
+                >
+              </a>
+            `
+            : `
+              <div class="project-placeholder">
+                <span>${name}</span>
+              </div>
+            `
+        }
+
+        <a
+          class="project-card__arrow"
+          href="${project.github}"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="View ${name} source code"
+          title="View project"
+        >
+          ${arrowIcon}
+        </a>
+
+      </div>
 
       <div class="project-info">
 
-        <h3>${name}</h3>
+        <div class="project-info__main">
 
-        <p>
-          ${project.description || "Explore the source code and project details."}
-        </p>
+          <h3>${name}</h3>
+
+          <p>
+            ${project.description || "Explore the source code and project details."}
+          </p>
+
+        </div>
 
         <div class="project-meta">
 
@@ -287,15 +318,7 @@ function projectCard(project) {
                   ${websiteIcon}
                 </a>
               `
-              : `
-                <span
-                  aria-label="No project website added"
-                  title="No website available"
-                  style="opacity: .3; cursor: default;"
-                >
-                  ${websiteIcon}
-                </span>
-              `
+              : ""
           }
 
         </div>
@@ -309,7 +332,66 @@ function projectCard(project) {
 
 
 /* =====================================
-   08 / DISPLAY PROJECTS
+   08 / PROJECT SWIPER
+===================================== */
+
+function initializeProjectSwiper(container, projectCount) {
+
+  if (typeof Swiper === "undefined") {
+    console.error("Swiper library is not available.");
+    return;
+  }
+
+  if (container.swiper) {
+    container.swiper.destroy(true, true);
+  }
+
+  new Swiper(container, {
+
+    slidesPerView: 2,
+    spaceBetween: 13,
+
+    speed: 750,
+
+    loop: projectCount >= 4,
+
+    autoplay: projectCount > 2 ? {
+      delay: 2800,
+      disableOnInteraction: false,
+      pauseOnMouseEnter: true,
+      reverseDirection: true
+    } : false,
+
+    grabCursor: true,
+
+    watchOverflow: true,
+
+    breakpoints: {
+
+      0: {
+        slidesPerView: 1.15,
+        spaceBetween: 12
+      },
+
+      480: {
+        slidesPerView: 1.5,
+        spaceBetween: 13
+      },
+
+      761: {
+        slidesPerView: 2,
+        spaceBetween: 13
+      }
+
+    }
+
+  });
+
+}
+
+
+/* =====================================
+   09 / DISPLAY PROJECTS
 ===================================== */
 
 function displayProjects(data, category) {
@@ -330,16 +412,38 @@ function displayProjects(data, category) {
     return;
   }
 
-  grid.innerHTML = projects
-    .filter(project => project && project.name && project.github)
-    .map(project => projectCard(project))
-    .join("");
+  const validProjects = projects.filter(
+    project => project && project.name && project.github
+  );
+
+  if (validProjects.length === 0) {
+
+    grid.innerHTML = `
+      <p class="loading">
+        No valid projects found in this category.
+      </p>
+    `;
+
+    return;
+  }
+
+  grid.innerHTML = `
+    <div class="swiper-wrapper">
+      ${validProjects.map(project => `
+        <div class="swiper-slide">
+          ${projectCard(project)}
+        </div>
+      `).join("")}
+    </div>
+  `;
+
+  initializeProjectSwiper(grid, validProjects.length);
 
 }
 
 
 /* =====================================
-   09 / VALIDATE PROJECT DATA
+   10 / VALIDATE PROJECT DATA
 ===================================== */
 
 function validateProjectData(data) {
@@ -375,10 +479,12 @@ function validateProjectData(data) {
 
 
 /* =====================================
-   10 / LOAD PROJECTS
+   11 / LOAD PROJECTS
 ===================================== */
 
 async function loadProjects() {
+
+  const apiNote = document.getElementById("apiNote");
 
   if (apiNote) {
     apiNote.textContent = "Loading projects...";
@@ -387,7 +493,10 @@ async function loadProjects() {
   try {
 
     const projectsUrl = new URL("data/projects.json", window.location.href);
-    const response = await fetch(projectsUrl, { cache: "no-cache" });
+
+    const response = await fetch(projectsUrl, {
+      cache: "no-cache"
+    });
 
     if (!response.ok) {
       throw new Error(`HTTP Error: ${response.status}`);
@@ -444,7 +553,7 @@ async function loadProjects() {
 
 
 /* =====================================
-   11 / LOAD NOTES
+   12 / LOAD NOTES
 ===================================== */
 
 async function loadNotes() {
@@ -455,7 +564,9 @@ async function loadNotes() {
 
   try {
 
-    const response = await fetch("./data/notes.json");
+    const response = await fetch("./data/notes.json", {
+      cache: "no-cache"
+    });
 
     if (!response.ok) {
       throw new Error(`HTTP Error: ${response.status}`);
@@ -467,12 +578,22 @@ async function loadNotes() {
       throw new Error("notes.json must contain an array.");
     }
 
+    if (notes.length === 0) {
+
+      grid.innerHTML = `
+        <p class="loading">
+          No notes available yet.
+        </p>
+      `;
+
+      return;
+    }
+
     grid.innerHTML = notes.map(note => `
       <article class="note-card">
 
         <div class="research-meta">
           <span>${note.category || "NOTE"}</span>
-          <span>${note.status || ""}</span>
         </div>
 
         <h3>${note.title || ""}</h3>
@@ -481,6 +602,8 @@ async function loadNotes() {
 
       </article>
     `).join("");
+
+    console.log("Notes loaded successfully:", notes);
 
   } catch (error) {
 
@@ -498,77 +621,105 @@ async function loadNotes() {
 
 
 /* =====================================
-   12 / LOAD RESEARCH
+   13 / SCROLL-TRIGGERED COUNTERS
 ===================================== */
 
-async function loadResearch() {
+function initializeCounters() {
 
-  const grid = document.getElementById("researchGrid");
+  const statsSection = document.querySelector(".teaching-stats");
 
-  if (!grid) return;
+  if (!statsSection) {
+    console.warn("Teaching stats section not found.");
+    return;
+  }
 
-  try {
+  const counters = statsSection.querySelectorAll(".counter");
 
-    const response = await fetch("./data/research.json");
+  if (counters.length === 0) {
+    console.warn("No counters found in teaching stats.");
+    return;
+  }
 
-    if (!response.ok) {
-      throw new Error(`HTTP Error: ${response.status}`);
+  const duration = 1800;
+
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  counters.forEach(counter => {
+    counter.textContent = "0";
+  });
+
+  function animateCounter(counter) {
+
+    const target = Number(counter.dataset.target);
+
+    if (!Number.isFinite(target)) return;
+
+    if (prefersReducedMotion) {
+      counter.textContent = target;
+      return;
     }
 
-    const research = await response.json();
+    const startTime = performance.now();
 
-    if (!Array.isArray(research)) {
-      throw new Error("research.json must contain an array.");
+    function updateCounter(currentTime) {
+
+      const elapsed = currentTime - startTime;
+
+      const progress = Math.min(elapsed / duration, 1);
+
+      const easedProgress = 1 - Math.pow(1 - progress, 3);
+
+      const currentValue = Math.floor(target * easedProgress);
+
+      counter.textContent = currentValue;
+
+      if (progress < 1) {
+
+        requestAnimationFrame(updateCounter);
+
+      } else {
+
+        counter.textContent = target;
+
+      }
+
     }
 
-    grid.innerHTML = research.map(item => `
-      <article class="research-card">
-
-        <div class="research-meta">
-          <span>${item.category || "RESEARCH"}</span>
-          <span>${item.status || ""}</span>
-        </div>
-
-        <h3>${item.title || ""}</h3>
-
-        <p>${item.description || ""}</p>
-
-        ${
-          item.link
-            ? `
-              <a
-                href="${item.link}"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View Research
-              </a>
-            `
-            : ""
-        }
-
-      </article>
-    `).join("");
-
-  } catch (error) {
-
-    console.error("Could not load research:", error);
-
-    grid.innerHTML = `
-      <p class="loading">
-        Research content is currently unavailable.
-      </p>
-    `;
+    requestAnimationFrame(updateCounter);
 
   }
+
+  const observer = new IntersectionObserver((entries, observer) => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+
+        counters.forEach(counter => {
+          animateCounter(counter);
+        });
+
+        observer.unobserve(entry.target);
+
+      }
+
+    });
+
+  }, {
+    threshold: 0.35
+  });
+
+  observer.observe(statsSection);
 
 }
 
 
 /* =====================================
-   13 / START
+   14 / START
 ===================================== */
 
 loadProjects();
 loadNotes();
-loadResearch();
+initializeCounters();
