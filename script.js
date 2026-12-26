@@ -1,3 +1,4 @@
+
 /* =====================================
    01 / CONFIGURATION
 ===================================== */
@@ -25,11 +26,6 @@ const PROJECT_CATEGORIES = [
     name: "Web Development",
     key: "web",
     grid: "webProjectGrid"
-  },
-  {
-    name: "Game Development",
-    key: "game",
-    grid: "gameProjectGrid"
   }
 ];
 
@@ -61,6 +57,8 @@ if (yearElement) {
 // Each background tile: 60 x 60
 
 function getGridInfo() {
+
+  if (!identityPanel) return null;
 
   const panel = identityPanel.getBoundingClientRect();
   const style = getComputedStyle(identityPanel);
@@ -96,6 +94,9 @@ function createMovingTile() {
   if (tileAnimation.children.length >= 8) return;
 
   const grid = getGridInfo();
+
+  if (!grid) return;
+
   const size = grid.size;
 
   const tile = document.createElement("div");
@@ -289,7 +290,7 @@ function projectCard(project) {
               : `
                 <span
                   aria-label="No project website added"
-                  title="Add a Website in GitHub About"
+                  title="No website available"
                   style="opacity: .3; cursor: default;"
                 >
                   ${websiteIcon}
@@ -318,7 +319,7 @@ function displayProjects(data, category) {
 
   if (!grid) return;
 
-  if (!projects || projects.length === 0) {
+  if (!Array.isArray(projects) || projects.length === 0) {
 
     grid.innerHTML = `
       <p class="loading">
@@ -330,6 +331,7 @@ function displayProjects(data, category) {
   }
 
   grid.innerHTML = projects
+    .filter(project => project && project.name && project.github)
     .map(project => projectCard(project))
     .join("");
 
@@ -337,7 +339,43 @@ function displayProjects(data, category) {
 
 
 /* =====================================
-   09 / LOAD PROJECTS
+   09 / VALIDATE PROJECT DATA
+===================================== */
+
+function validateProjectData(data) {
+
+  const errors = [];
+
+  PROJECT_CATEGORIES.forEach(category => {
+
+    const projects = data[category.key];
+
+    if (!Array.isArray(projects)) {
+      errors.push(`${category.key} must be an array.`);
+      return;
+    }
+
+    projects.forEach((project, index) => {
+
+      if (!project || !project.name) {
+        errors.push(`${category.key}[${index}]: Missing project name.`);
+      }
+
+      if (!project || !project.github) {
+        errors.push(`${category.key}[${index}]: Missing GitHub URL.`);
+      }
+
+    });
+
+  });
+
+  return errors;
+
+}
+
+
+/* =====================================
+   10 / LOAD PROJECTS
 ===================================== */
 
 async function loadProjects() {
@@ -348,9 +386,24 @@ async function loadProjects() {
 
   try {
 
-    const response = await fetch("./projects.json");
+    const projectsUrl = new URL("data/projects.json", window.location.href);
+    const response = await fetch(projectsUrl, { cache: "no-cache" });
+
+    if (!response.ok) {
+      throw new Error(`HTTP Error: ${response.status}`);
+    }
 
     const data = await response.json();
+
+    if (!data || typeof data !== "object") {
+      throw new Error("Invalid projects.json format.");
+    }
+
+    const errors = validateProjectData(data);
+
+    if (errors.length > 0) {
+      console.warn("Project data validation:", errors);
+    }
 
     PROJECT_CATEGORIES.forEach(category => {
       displayProjects(data, category);
@@ -367,8 +420,23 @@ async function loadProjects() {
     console.error("Could not load projects:", error);
 
     if (apiNote) {
-      apiNote.textContent = "Could not load projects. Please try again later.";
+      apiNote.textContent =
+        "Projects could not be loaded. Check that data/projects.json exists and contains valid JSON.";
     }
+
+    PROJECT_CATEGORIES.forEach(category => {
+
+      const grid = document.getElementById(category.grid);
+
+      if (grid) {
+        grid.innerHTML = `
+          <p class="loading">
+            Could not load projects.
+          </p>
+        `;
+      }
+
+    });
 
   }
 
@@ -376,7 +444,131 @@ async function loadProjects() {
 
 
 /* =====================================
-   10 / START
+   11 / LOAD NOTES
+===================================== */
+
+async function loadNotes() {
+
+  const grid = document.getElementById("notesGrid");
+
+  if (!grid) return;
+
+  try {
+
+    const response = await fetch("./data/notes.json");
+
+    if (!response.ok) {
+      throw new Error(`HTTP Error: ${response.status}`);
+    }
+
+    const notes = await response.json();
+
+    if (!Array.isArray(notes)) {
+      throw new Error("notes.json must contain an array.");
+    }
+
+    grid.innerHTML = notes.map(note => `
+      <article class="note-card">
+
+        <div class="research-meta">
+          <span>${note.category || "NOTE"}</span>
+          <span>${note.status || ""}</span>
+        </div>
+
+        <h3>${note.title || ""}</h3>
+
+        <p>${note.description || ""}</p>
+
+      </article>
+    `).join("");
+
+  } catch (error) {
+
+    console.error("Could not load notes:", error);
+
+    grid.innerHTML = `
+      <p class="loading">
+        Notes are currently unavailable.
+      </p>
+    `;
+
+  }
+
+}
+
+
+/* =====================================
+   12 / LOAD RESEARCH
+===================================== */
+
+async function loadResearch() {
+
+  const grid = document.getElementById("researchGrid");
+
+  if (!grid) return;
+
+  try {
+
+    const response = await fetch("./data/research.json");
+
+    if (!response.ok) {
+      throw new Error(`HTTP Error: ${response.status}`);
+    }
+
+    const research = await response.json();
+
+    if (!Array.isArray(research)) {
+      throw new Error("research.json must contain an array.");
+    }
+
+    grid.innerHTML = research.map(item => `
+      <article class="research-card">
+
+        <div class="research-meta">
+          <span>${item.category || "RESEARCH"}</span>
+          <span>${item.status || ""}</span>
+        </div>
+
+        <h3>${item.title || ""}</h3>
+
+        <p>${item.description || ""}</p>
+
+        ${
+          item.link
+            ? `
+              <a
+                href="${item.link}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View Research
+              </a>
+            `
+            : ""
+        }
+
+      </article>
+    `).join("");
+
+  } catch (error) {
+
+    console.error("Could not load research:", error);
+
+    grid.innerHTML = `
+      <p class="loading">
+        Research content is currently unavailable.
+      </p>
+    `;
+
+  }
+
+}
+
+
+/* =====================================
+   13 / START
 ===================================== */
 
 loadProjects();
+loadNotes();
+loadResearch();

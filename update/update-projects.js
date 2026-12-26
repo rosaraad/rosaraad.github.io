@@ -2,13 +2,22 @@
 const GITHUB_USER = "rosaraad";
 
 const CATEGORIES = [
-  { name: "ai", topic: "ai-developement" },
-  { name: "web", topic: "web-developement" },
-  { name: "game", topic: "game-developement" }
+  {
+    name: "ai",
+    topics: ["ai-development", "ai-developement"]
+  },
+  {
+    name: "web",
+    topics: ["web-development", "web-developement"]
+  },
+  {
+    name: "game",
+    topics: ["game-development", "game-developement"]
+  }
 ];
 
+const PROJECTS_PER_CATEGORY = 4;
 const API_URL = "https://api.github.com";
-
 
 async function githubRequest(url) {
   const response = await fetch(url, {
@@ -20,12 +29,13 @@ async function githubRequest(url) {
   });
 
   if (!response.ok) {
-    throw new Error(`GitHub API error: ${response.status}`);
+    throw new Error(
+      `GitHub API error: ${response.status} - ${url}`
+    );
   }
 
   return response.json();
 }
-
 
 async function getRepositories() {
   const repositories = [];
@@ -45,7 +55,6 @@ async function getRepositories() {
 
   return repositories;
 }
-
 
 async function getDemoImage(repo) {
   const url =
@@ -71,12 +80,11 @@ async function getDemoImage(repo) {
 
     return `https://raw.githubusercontent.com/${repo.full_name}/${branch}/${path}`;
 
-  } catch {
+  } catch (error) {
     console.log(`Could not find demo.gif: ${repo.name}`);
     return null;
   }
 }
-
 
 function getTopProjects(repositories, category) {
   return repositories
@@ -86,7 +94,11 @@ function getTopProjects(repositories, category) {
       if (repo.name === "personal-website") return false;
       if (repo.name === `${GITHUB_USER}.github.io`) return false;
 
-      return (repo.topics || []).includes(category.topic);
+      const repoTopics = repo.topics || [];
+
+      return category.topics.some(topic =>
+        repoTopics.includes(topic)
+      );
     })
     .sort((a, b) => {
       if (b.stargazers_count !== a.stargazers_count) {
@@ -95,9 +107,8 @@ function getTopProjects(repositories, category) {
 
       return new Date(b.pushed_at) - new Date(a.pushed_at);
     })
-    .slice(0, 4);
+    .slice(0, PROJECTS_PER_CATEGORY);
 }
-
 
 async function createProjectData(repo) {
   const image = await getDemoImage(repo);
@@ -123,7 +134,6 @@ async function createProjectData(repo) {
   };
 }
 
-
 async function main() {
   if (!process.env.GITHUB_TOKEN) {
     throw new Error("GITHUB_TOKEN is missing.");
@@ -133,15 +143,27 @@ async function main() {
 
   const repositories = await getRepositories();
 
+  console.log(`Found ${repositories.length} repositories.`);
+
   const projects = {};
 
   for (const category of CATEGORIES) {
-    console.log(`Updating ${category.name} projects...`);
+    console.log(`\nUpdating ${category.name} projects...`);
 
     const selected = getTopProjects(repositories, category);
 
+    if (selected.length < PROJECTS_PER_CATEGORY) {
+      console.warn(
+        `Warning: Only ${selected.length} projects found for ${category.name}. Expected ${PROJECTS_PER_CATEGORY}.`
+      );
+    }
+
     projects[category.name] = await Promise.all(
       selected.map(repo => createProjectData(repo))
+    );
+
+    console.log(
+      `${projects[category.name].length} ${category.name} projects selected.`
     );
   }
 
@@ -154,11 +176,10 @@ async function main() {
     JSON.stringify(projects, null, 2)
   );
 
-  console.log("projects.json updated successfully!");
+  console.log("\nprojects.json updated successfully!");
 }
 
-
 main().catch(error => {
-  console.error(error);
+  console.error("Failed to update projects:", error);
   process.exit(1);
 });
